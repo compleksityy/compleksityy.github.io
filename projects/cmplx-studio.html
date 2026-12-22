@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050608">
+  <meta name="description" content="CMPLX Studio — a desktop code editor with a local Ollama assistant, built with Electron, React and TypeScript.">
+  <link rel="icon" type="image/png" href="https://www.image2url.com/r2/default/images/1787446563044-2cfc2a78-e733-41b5-b08c-c84fcb7f112c.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css?v=employer-portfolio-20261222">
+  <link rel="stylesheet" href="../projects.css?v=employer-portfolio-20261222">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <script src="../script.js?v=employer-portfolio-20261222" defer></script>
+  <title>CMPLX Studio — Compleksity</title>
+</head>
+<body>
+  <header class="site-header shell">
+    <a class="wordmark" href="../index.html">compleksity<span>.</span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#about">About</a>
+      <a href="https://github.com/compleksityy" target="_blank" rel="noopener noreferrer">GitHub <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+    </nav>
+  </header>
+
+  <main class="case-shell">
+    <a class="back-link" href="../index.html#work"><i data-lucide="arrow-left" aria-hidden="true"></i> Back to selected work</a>
+
+    <section class="case-hero">
+      <p class="eyebrow"><span class="blue-mark"></span> PROJECT 01 / DESKTOP SOFTWARE</p>
+      <div class="case-title-row">
+        <div>
+          <h1>CMPLX Studio<span>.</span></h1>
+          <p class="case-subtitle">A desktop code editor with a local AI assistant.</p>
+        </div>
+        <img class="case-app-icon" src="https://raw.githubusercontent.com/compleksityy/cmplx-studio/main/assets/icons/512x512.png" alt="CMPLX Studio application icon" width="88" height="88">
+      </div>
+      <p class="case-intro">CMPLX Studio brings everyday development tools into one desktop workspace: a code editor, file explorer, terminal and an AI assistant powered by Ollama running locally.</p>
+      <div class="case-actions">
+        <a class="text-button primary-action" href="https://github.com/compleksityy/cmplx-studio" target="_blank" rel="noopener noreferrer">View source <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+        <a class="text-button primary-action" href="https://github.com/compleksityy/cmplx-studio/releases/tag/v1.0.1" target="_blank" rel="noopener noreferrer">Download v1.0.1 <i data-lucide="download" aria-hidden="true"></i></a>
+        <a class="text-button secondary-action" href="https://github.com/compleksityy/cmplx-studio/blob/main/ARCHITECTURE.md" target="_blank" rel="noopener noreferrer">Architecture notes <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+      </div>
+      <div class="case-meta">
+        <div><span>TYPE</span><strong>Desktop application</strong></div>
+        <div><span>STACK</span><strong>Electron · React · TypeScript</strong></div>
+        <div><span>RELEASE</span><strong>1.0.1 · November 2026</strong></div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="case-section-heading"><p class="eyebrow">01 / OVERVIEW</p><h2>One workspace.<br><span>Several moving parts.</span></h2></div>
+      <div class="case-section-copy">
+        <p>The aim was to make a standalone editor that could work with local AI models without sending project files or conversations to a hosted AI service. The app combines an editor and file explorer with a real terminal and a local Ollama connection.</p>
+        <p>It is packaged as a desktop application for Windows and Linux. The repository includes installer configuration, release workflows and build scripts alongside the application source.</p>
+      </div>
+    </section>
+
+    <section class="case-section feature-section">
+      <p class="eyebrow">02 / THE APPLICATION</p>
+      <h2>Built around the development workflow.</h2>
+      <div class="feature-list">
+        <div><span>01</span><div><h3>Code editor</h3><p>Monaco-based editing with tabs, syntax highlighting and a file explorer for the active workspace.</p></div></div>
+        <div><span>02</span><div><h3>Integrated terminal</h3><p>xterm provides the terminal interface, with node-pty connecting it to the user's shell or PowerShell.</p></div></div>
+        <div><span>03</span><div><h3>Local AI assistant</h3><p>The app connects to Ollama for model discovery and streamed chat. Open project context can be included with a request, and streaming can be cancelled.</p></div></div>
+        <div><span>04</span><div><h3>Settings and sessions</h3><p>Preferences and assistant conversation history are stored locally between sessions.</p></div></div>
+      </div>
+    </section>
+
+    <section class="case-section architecture-section">
+      <p class="eyebrow">03 / ARCHITECTURE</p>
+      <h2>Keep the UI separate<br>from privileged operations.</h2>
+      <p class="section-lead">The app uses Electron's main process, a restricted preload bridge and a React renderer. The renderer does not receive direct Node.js access.</p>
+      <div class="case-architecture">
+        <div class="case-architecture-node">
+          <span class="node-index">01</span><div><strong>Renderer</strong><p>React UI · Monaco · xterm</p></div>
+        </div>
+        <div class="node-link"><i data-lucide="arrow-down" aria-hidden="true"></i><span>typed, explicit API</span></div>
+        <div class="case-architecture-node">
+          <span class="node-index">02</span><div><strong>Preload</strong><p>Context bridge · whitelisted calls</p></div>
+        </div>
+        <div class="node-link"><i data-lucide="arrow-down" aria-hidden="true"></i><span>IPC</span></div>
+        <div class="case-architecture-node">
+          <span class="node-index">03</span><div><strong>Main process</strong><p>Filesystem · PTY · Ollama · persistence</p></div>
+        </div>
+      </div>
+      <div class="security-notes">
+        <div><h3>Renderer isolation</h3><p>The BrowserWindow uses context isolation and disables Node integration. The preload exposes a curated typed API.</p></div>
+        <div><h3>Workspace boundary</h3><p>Filesystem operations resolve paths against the opened workspace and reject paths that escape its root. Delete operations require confirmation in the UI.</p></div>
+        <div><h3>Local model connection</h3><p>Ollama requests are made from the main process. The renderer does not need direct access to the local model endpoint.</p></div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <p class="eyebrow">04 / VERIFICATION</p>
+      <h2>Test the parts that can break.</h2>
+      <div class="case-section-copy">
+        <p>The repository includes Vitest unit tests and Electron verification scripts. The documented checks cover file operations, path traversal rejection, terminal behaviour, settings and sessions, Ollama connectivity and streamed responses.</p>
+        <p>These are the checks included in the project; this page does not claim a current CI pass or a measured reliability figure.</p>
+      </div>
+      <a class="small-link" href="https://github.com/compleksityy/cmplx-studio/tree/main/scripts" target="_blank" rel="noopener noreferrer">Browse verification scripts <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+    </section>
+
+    <section class="release-section">
+      <div><p class="eyebrow">05 / RELEASE</p><h2>Available for Windows and Linux.</h2><p>Version 1.0.1 includes published Windows and Linux packages.</p></div>
+      <a class="text-button primary-action" href="https://github.com/compleksityy/cmplx-studio/releases/tag/v1.0.1" target="_blank" rel="noopener noreferrer">View release assets <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+    </section>
+  </main>
+
+  <footer class="site-footer shell">
+    <a class="wordmark" href="../index.html">compleksity<span>.</span></a>
+    <a href="../index.html#work">More projects <i data-lucide="arrow-left" aria-hidden="true"></i></a>
+    <a href="https://github.com/compleksityy" target="_blank" rel="noopener noreferrer">GITHUB <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+  </footer>
+</body>
+</html>
