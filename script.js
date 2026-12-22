@@ -1,176 +1,218 @@
-const GITHUB_USERNAME = "compleksityy";
-const GITHUB_API = "https://api.github.com/users/" + GITHUB_USERNAME + "/repos?type=public&sort=updated&direction=desc&per_page=100";
-const CACHE_KEY = "compleksity-github-projects-v3";
-const CACHE_DURATION = 5 * 60 * 1000;
-const MAX_PROJECTS = 6;
+const USERNAME = "compleksityy";
+const API = `https://api.github.com/users/${USERNAME}/repos?type=public&sort=updated&direction=desc&per_page=100`;
+const CACHE_KEY = "compleksity-portfolio-projects-v4";
+const CACHE_MS = 5 * 60 * 1000;
+const MAX_PROJECTS = 7;
 
-const projectGrid = document.getElementById("project-grid");
-const projectStatus = document.getElementById("project-status");
+const projectList = document.getElementById("project-list");
+const feedNote = document.getElementById("feed-note");
 const year = document.getElementById("year");
 
 if (year) year.textContent = String(new Date().getFullYear());
 
-function refreshIcons() {
+function icons() {
   if (window.lucide && typeof window.lucide.createIcons === "function") {
     window.lucide.createIcons();
   }
 }
 
-function readCache() {
+function getCache() {
   try {
-    const cached = JSON.parse(localStorage.getItem(CACHE_KEY));
-    return cached && Array.isArray(cached.repositories) ? cached : null;
+    const value = JSON.parse(localStorage.getItem(CACHE_KEY));
+    return value && Array.isArray(value.repositories) ? value : null;
   } catch {
     return null;
   }
 }
 
-function writeCache(repositories) {
+function saveCache(repositories) {
   try {
-    localStorage.setItem(CACHE_KEY, JSON.stringify({
-      savedAt: Date.now(),
-      repositories: repositories
-    }));
-  } catch {
-    // The live feed still works when browser storage is unavailable.
-  }
+    localStorage.setItem(CACHE_KEY, JSON.stringify({ savedAt: Date.now(), repositories }));
+  } catch {}
 }
 
-function formatUpdatedDate(value) {
-  if (!value) return "";
-  const date = new Date(value);
+function shortDate(dateString) {
+  if (!dateString) return "";
+  const date = new Date(dateString);
   if (Number.isNaN(date.getTime())) return "";
-  return new Intl.DateTimeFormat("en-GB", {
-    month: "short",
-    year: "numeric"
-  }).format(date);
+  return new Intl.DateTimeFormat("en-GB", { month: "short", year: "numeric" }).format(date);
 }
 
-function getProjects(repositories) {
-  return repositories
-    .filter(function (repository) {
-      return !repository.fork &&
-        repository.name.toLowerCase() !== GITHUB_USERNAME + ".github.io";
-    })
-    .sort(function (a, b) {
-      return new Date(b.updated_at) - new Date(a.updated_at);
-    })
-    .slice(0, MAX_PROJECTS);
-}
+function makeRow(repository, index) {
+  const link = document.createElement("a");
+  link.className = "project-row";
+  link.href = repository.html_url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.setAttribute("aria-label", `View ${repository.name} on GitHub`);
 
-function createProjectCard(repository) {
-  const card = document.createElement("a");
-  card.className = "project-card";
-  card.href = repository.html_url;
-  card.target = "_blank";
-  card.rel = "noopener noreferrer";
-  card.setAttribute("aria-label", "View " + repository.name + " on GitHub");
+  const number = document.createElement("span");
+  number.className = "project-number";
+  number.textContent = String(index + 1).padStart(2, "0");
 
-  const top = document.createElement("div");
-  top.className = "project-card-top";
+  const name = document.createElement("span");
+  name.className = "project-name";
+  name.textContent = repository.name;
 
-  const language = document.createElement("span");
-  language.className = "project-language";
+  const description = document.createElement("span");
+  description.className = "project-description";
+  description.textContent = repository.description || "An experiment in progress. Explore the repository.";
 
-  const dot = document.createElement("span");
-  dot.className = "language-dot";
-  dot.setAttribute("aria-hidden", "true");
+  const meta = document.createElement("span");
+  meta.className = "project-meta";
+  meta.textContent = [repository.language, shortDate(repository.updated_at)].filter(Boolean).join(" · ");
 
-  language.append(dot, document.createTextNode(repository.language || "Project"));
-
-  const updated = document.createElement("span");
-  updated.className = "project-updated";
-  updated.textContent = formatUpdatedDate(repository.updated_at);
-
-  top.append(language, updated);
-
-  const title = document.createElement("h3");
-  title.textContent = repository.name;
-
-  const description = document.createElement("p");
-  description.className = "project-card-description";
-  description.textContent = repository.description ||
-    "A small project. Visit the repository to explore the code.";
-
-  const bottom = document.createElement("div");
-  bottom.className = "project-card-bottom";
-
-  const open = document.createElement("span");
-  open.className = "project-open";
-  open.append(document.createTextNode("View project"));
   const arrow = document.createElement("i");
+  arrow.className = "project-arrow";
   arrow.setAttribute("data-lucide", "arrow-up-right");
   arrow.setAttribute("aria-hidden", "true");
-  open.append(arrow);
 
-  bottom.append(open);
-  card.append(top, title, description, bottom);
-
-  return card;
+  link.append(number, name, description, meta, arrow);
+  return link;
 }
 
-function renderProjects(repositories, status) {
-  if (!projectGrid) return;
+function render(repositories, message) {
+  if (!projectList) return;
+  const projects = repositories
+    .filter(repo => !repo.fork && repo.name.toLowerCase() !== USERNAME + ".github.io")
+    .sort((a, b) => new Date(b.updated_at) - new Date(a.updated_at))
+    .slice(0, MAX_PROJECTS);
 
-  const projects = getProjects(repositories);
-  projectGrid.replaceChildren();
+  projectList.replaceChildren();
+  projects.forEach((repo, index) => projectList.append(makeRow(repo, index)));
 
   if (!projects.length) {
-    const empty = document.createElement("div");
-    empty.className = "empty-state";
-    empty.textContent = "Couldn't find any public projects. Visit GitHub to see the full list.";
-    projectGrid.append(empty);
-  } else {
-    projects.forEach(function (repository) {
-      projectGrid.append(createProjectCard(repository));
-    });
+    const empty = document.createElement("p");
+    empty.className = "feed-note";
+    empty.textContent = "No public projects found. Visit GitHub for the full list.";
+    projectList.append(empty);
   }
 
-  projectGrid.setAttribute("aria-busy", "false");
-  if (projectStatus) {
-    const dot = document.createElement("span");
-    dot.className = "online-dot";
-    dot.setAttribute("aria-hidden", "true");
-    projectStatus.replaceChildren(dot, document.createTextNode(status));
-  }
-
-  refreshIcons();
+  projectList.setAttribute("aria-busy", "false");
+  if (feedNote) feedNote.textContent = message;
+  icons();
 }
 
-async function loadRepositories() {
-  const cached = readCache();
-  const fresh = cached && Date.now() - cached.savedAt < CACHE_DURATION;
+async function loadProjects() {
+  const cached = getCache();
+  if (cached && Date.now() - cached.savedAt < CACHE_MS) {
+    render(cached.repositories, "A selection of public repositories.");
+    return;
+  }
+  if (cached) render(cached.repositories, "Showing saved projects while GitHub refreshes.");
 
-  if (fresh) {
-    renderProjects(cached.repositories, "Latest projects · live from GitHub");
+  try {
+    const response = await fetch(API, { headers: { Accept: "application/vnd.github+json" } });
+    if (!response.ok) throw new Error("GitHub API request failed");
+    const repositories = await response.json();
+    if (!Array.isArray(repositories)) throw new Error("Invalid GitHub response");
+    saveCache(repositories);
+    render(repositories, "A selection of public repositories.");
+  } catch {
+    if (cached) {
+      render(cached.repositories, "Showing saved projects. GitHub is currently unavailable.");
+    } else {
+      render([], "Couldn't load projects right now.");
+    }
+  }
+}
+
+loadProjects();
+icons();
+
+(function initScene() {
+  const canvas = document.getElementById("ambient-canvas");
+  if (!canvas || !window.THREE) return;
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+  camera.position.z = 7;
+
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+  } catch {
     return;
   }
 
-  if (cached) {
-    renderProjects(cached.repositories, "Showing saved projects while checking GitHub");
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.7));
+  renderer.setClearColor(0x000000, 0);
+
+  const group = new THREE.Group();
+  scene.add(group);
+
+  const geometry = new THREE.IcosahedronGeometry(1.5, 4);
+  const material = new THREE.MeshPhysicalMaterial({
+    color: 0x1d62c8,
+    metalness: 0.65,
+    roughness: 0.23,
+    transmission: 0.12,
+    transparent: true,
+    opacity: 0.82,
+    clearcoat: 0.9,
+    clearcoatRoughness: 0.18,
+    wireframe: false
+  });
+  const orb = new THREE.Mesh(geometry, material);
+  group.add(orb);
+
+  const wire = new THREE.Mesh(
+    new THREE.IcosahedronGeometry(1.54, 2),
+    new THREE.MeshBasicMaterial({ color: 0x3988ff, wireframe: true, transparent: true, opacity: 0.16 })
+  );
+  group.add(wire);
+
+  const ringMaterial = new THREE.MeshBasicMaterial({ color: 0x3988ff, transparent: true, opacity: 0.28 });
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(2.05, 0.004, 8, 180), ringMaterial);
+  ring.rotation.x = 1.0;
+  ring.rotation.y = -0.3;
+  group.add(ring);
+
+  const pointLight = new THREE.PointLight(0x5599ff, 22, 12);
+  pointLight.position.set(2.4, 2.2, 3.2);
+  scene.add(pointLight);
+
+  const ambientLight = new THREE.AmbientLight(0x4169a4, 1.4);
+  scene.add(ambientLight);
+
+  const mouse = { x: 0, y: 0 };
+  let width = 0;
+  let height = 0;
+
+  function resize() {
+    const rect = canvas.getBoundingClientRect();
+    width = Math.max(1, rect.width);
+    height = Math.max(1, rect.height);
+    renderer.setSize(width, height, false);
+    camera.aspect = width / height;
+    camera.position.z = width < 700 ? 8.2 : 6.8;
+    camera.updateProjectionMatrix();
   }
+  resize();
+  window.addEventListener("resize", resize, { passive: true });
 
-  try {
-    const response = await fetch(GITHUB_API, {
-      headers: { Accept: "application/vnd.github+json" }
-    });
+  window.addEventListener("pointermove", event => {
+    mouse.x = (event.clientX / window.innerWidth - 0.5) * 2;
+    mouse.y = (event.clientY / window.innerHeight - 0.5) * 2;
+  }, { passive: true });
 
-    if (!response.ok) throw new Error("GitHub returned " + response.status);
-
-    const repositories = await response.json();
-    if (!Array.isArray(repositories)) throw new Error("Unexpected GitHub response");
-
-    writeCache(repositories);
-    renderProjects(repositories, "Latest projects · live from GitHub");
-  } catch {
-    if (cached) {
-      renderProjects(cached.repositories, "Showing saved projects · GitHub is unavailable");
+  let frame = 0;
+  function animate() {
+    if (document.hidden) {
+      requestAnimationFrame(animate);
       return;
     }
-
-    renderProjects([], "Couldn't connect to GitHub · try again later");
+    frame += 0.006;
+    group.rotation.y += ((mouse.x * 0.18) - group.rotation.y) * 0.018;
+    group.rotation.x += ((-mouse.y * 0.11) - group.rotation.x) * 0.018;
+    orb.rotation.y += reduceMotion ? 0 : 0.0018;
+    orb.rotation.x += reduceMotion ? 0 : 0.0007;
+    wire.rotation.copy(orb.rotation);
+    ring.rotation.z = Math.sin(frame * 0.6) * 0.08;
+    group.position.y = reduceMotion ? 0 : Math.sin(frame) * 0.045;
+    renderer.render(scene, camera);
+    requestAnimationFrame(animate);
   }
-}
-
-loadRepositories();
-refreshIcons();
+  animate();
+})();
