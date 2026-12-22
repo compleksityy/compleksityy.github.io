@@ -44,6 +44,7 @@
   border-bottom: 1px solid var(--line);
 }
 .case-section > .eyebrow { margin: 4px 0 0; }
+.case-section > .case-section-copy { grid-column: 2; }
 .case-section-heading h2, .case-section > h2 {
   margin: 0;
   font-size: clamp(27px, 4vw, 38px);
@@ -121,6 +122,7 @@
   .case-shell { width: calc(100% - 42px); }
   .case-hero { padding: 55px 0 42px; }
   .case-section { grid-template-columns: 1fr; gap: 19px; padding: 45px 0; }
+  .case-section > .case-section-copy { grid-column: auto; }
   .case-section > .small-link { grid-column: auto; margin-top: -3px; }
   .security-notes { grid-template-columns: 1fr; gap: 18px; }
   .release-section { align-items: flex-start; flex-direction: column; }
