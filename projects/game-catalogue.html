@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050608">
+  <meta name="description" content="Game Catalogue Plugins — searchable game catalogue integrations for Vencord and Sunbird.">
+  <link rel="icon" type="image/png" href="https://www.image2url.com/r2/default/images/1787446563044-2cfc2a78-e733-41b5-b08c-c84fcb7f112c.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css?v=employer-portfolio-20261222">
+  <link rel="stylesheet" href="../projects.css?v=employer-portfolio-20261222">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <script src="../script.js?v=employer-portfolio-20261222" defer></script>
+  <title>Game Catalogue Plugins — Compleksity</title>
+</head>
+<body>
+  <header class="site-header shell">
+    <a class="wordmark" href="../index.html">compleksity<span>.</span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#about">About</a>
+      <a href="https://github.com/compleksityy" target="_blank" rel="noopener noreferrer">GitHub <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+    </nav>
+  </header>
+
+  <main class="case-shell">
+    <a class="back-link" href="../index.html#work"><i data-lucide="arrow-left" aria-hidden="true"></i> Back to selected work</a>
+    <section class="case-hero">
+      <p class="eyebrow"><span class="blue-mark"></span> PROJECT 02 / PLUGIN DEVELOPMENT</p>
+      <h1>Game Catalogue<br>Plugins<span>.</span></h1>
+      <p class="case-subtitle">One catalogue, two plugin environments.</p>
+      <p class="case-intro">A pair of searchable game-catalogue integrations built for Vencord and Sunbird. Both read game metadata from a shared JSON source, then present it through the host application's plugin interface.</p>
+      <div class="case-actions">
+        <a class="text-button primary-action" href="https://github.com/compleksityy/sr-mp-games-plugin" target="_blank" rel="noopener noreferrer">View source <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+        <a class="text-button secondary-action" href="https://github.com/compleksityy/sr-mp-games-plugin/tree/main/VENCORD" target="_blank" rel="noopener noreferrer">Vencord implementation <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+      </div>
+      <div class="case-meta">
+        <div><span>TYPE</span><strong>Community plugins</strong></div>
+        <div><span>PLATFORMS</span><strong>Vencord · Sunbird</strong></div>
+        <div><span>LICENSE</span><strong>Apache-2.0</strong></div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="case-section-heading"><p class="eyebrow">01 / OVERVIEW</p><h2>Different hosts.<br><span>Different interfaces.</span></h2></div>
+      <div class="case-section-copy">
+        <p>The repository contains two implementations of a game catalogue. The shared data source provides game names, App IDs, status labels and update dates. Each plugin adapts the catalogue to the capabilities of its host.</p>
+        <p>The Vencord version presents a searchable modal with game details and artwork where available. The Sunbird version uses its plugin API to add a composer button and a slash command.</p>
+      </div>
+    </section>
+
+    <section class="case-section feature-section">
+      <p class="eyebrow">02 / IMPLEMENTATIONS</p>
+      <div class="feature-list">
+        <div><span>01</span><div><h3>Vencord</h3><p>Adds a chat-bar button that opens a searchable catalogue modal. It reads game metadata and displays status information, update dates and artwork where available.</p><a class="small-link" href="https://github.com/compleksityy/sr-mp-games-plugin/tree/main/VENCORD" target="_blank" rel="noopener noreferrer">Browse Vencord source <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div>
+        <div><span>02</span><div><h3>Sunbird</h3><p>Uses the Phoenix plugin API to add a composer button and the <code>/game-catalogue</code> command. Its native page UI is simpler and does not reproduce the Vencord modal or artwork.</p><a class="small-link" href="https://github.com/compleksityy/sr-mp-games-plugin/tree/main/SUNBIRD" target="_blank" rel="noopener noreferrer">Browse Sunbird source <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <p class="eyebrow">03 / DATA</p>
+      <h2>Keep catalogue data separate.</h2>
+      <div class="case-section-copy">
+        <p>Both plugins load game metadata from <code>imbypass.pw/mp/_games.json</code>. The implementations consume the available names, App IDs, status labels and update information rather than embedding a separate static catalogue in each plugin.</p>
+        <p>Status labels are informational and can change independently of the plugin code or data source.</p>
+      </div>
+    </section>
+
+    <section class="release-section">
+      <div><p class="eyebrow">SOURCE CODE</p><h2>Explore both implementations.</h2><p>The repository includes the Vencord and Sunbird source, plus installation notes.</p></div>
+      <a class="text-button primary-action" href="https://github.com/compleksityy/sr-mp-games-plugin" target="_blank" rel="noopener noreferrer">Open repository <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+    </section>
+  </main>
+
+  <footer class="site-footer shell">
+    <a class="wordmark" href="../index.html">compleksity<span>.</span></a>
+    <a href="../index.html#work">More projects <i data-lucide="arrow-left" aria-hidden="true"></i></a>
+    <a href="https://github.com/compleksityy" target="_blank" rel="noopener noreferrer">GITHUB <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+  </footer>
+</body>
+</html>
