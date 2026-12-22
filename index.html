@@ -3,90 +3,89 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090d11">
-  <meta name="description" content="The portfolio of compleksity. Software, tools and experiments built in public.">
-  <meta property="og:title" content="compleksity — developer portfolio">
-  <meta property="og:description" content="Software, tools and experiments built in public.">
+  <meta name="theme-color" content="#050608">
+  <meta name="description" content="Compleksity — independent developer building software, tools and experiments.">
+  <meta property="og:title" content="Compleksity — Developer">
+  <meta property="og:description" content="Software, tools and experiments by Compleksity.">
   <link rel="icon" type="image/png" href="https://www.image2url.com/r2/default/images/1787446563044-2cfc2a78-e733-41b5-b08c-c84fcb7f112c.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=glass-20261222-2">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=blue-20261222">
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
-  <script src="script.js?v=glass-20261222-2" defer></script>
-  <title>compleksity — developer portfolio</title>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.min.js" defer></script>
+  <script src="script.js?v=blue-20261222" defer></script>
+  <title>Compleksity — Developer</title>
 </head>
 <body>
+  <div class="ambient" aria-hidden="true">
+    <canvas id="ambient-canvas"></canvas>
+  </div>
+
   <header class="site-header">
-    <div class="header-inner">
-      <a class="wordmark" href="#top" aria-label="compleksity home">compleksity<span>.</span></a>
-      <nav class="main-nav" aria-label="Main navigation">
-        <a href="#projects">Projects</a>
-        <a href="#about">About</a>
-        <a class="nav-github" href="https://github.com/compleksityy" target="_blank" rel="noopener noreferrer">
-          GitHub <i data-lucide="arrow-up-right" aria-hidden="true"></i>
-        </a>
-      </nav>
-    </div>
+    <a class="wordmark" href="#top" aria-label="Compleksity home">compleksity<span>.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="https://github.com/compleksityy" target="_blank" rel="noreferrer">GitHub <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+    </nav>
   </header>
 
-  <main id="top" class="page-width">
+  <main id="top">
     <section class="hero">
       <div class="hero-copy">
-        <div class="intro-pill"><span class="online-dot"></span> INDEPENDENT DEVELOPER</div>
-        <h1>Ideas into<br><span>software.</span></h1>
-        <p class="hero-description">I build desktop apps, websites, browser tools and experiments. Here's a little of what I've been working on.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#projects">Explore my work <i data-lucide="arrow-down-right" aria-hidden="true"></i></a>
-          <a class="button button-secondary" href="https://github.com/compleksityy" target="_blank" rel="noopener noreferrer">GitHub <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+        <p class="eyebrow"><span class="blue-dot"></span> DEVELOPER / MAKER</p>
+        <h1>Building things<br>for the <span>curious.</span></h1>
+        <p class="intro">I'm Compleksity. I make software, explore ideas and turn the occasional late-night thought into something real.</p>
+        <div class="hero-links">
+          <a class="primary-link" href="#work">Explore my work <i data-lucide="arrow-down-right" aria-hidden="true"></i></a>
+          <a class="secondary-link" href="https://github.com/compleksityy" target="_blank" rel="noreferrer">GitHub <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
         </div>
       </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-orbit orbit-one"></div>
+        <div class="art-orbit orbit-two"></div>
+        <div class="art-core"></div>
+        <div class="art-crosshair crosshair-one"></div>
+        <div class="art-crosshair crosshair-two"></div>
+        <span class="art-caption">IDEAS IN MOTION <b>✳</b></span>
+      </div>
+      <span class="hero-index">INDEPENDENTLY BUILT <span>© 2026</span></span>
     </section>
 
-    <section class="projects-section" id="projects">
-      <div class="section-heading">
+    <section class="work-section" id="work">
+      <div class="section-head">
         <div>
-          <p class="section-kicker">A FEW THINGS I'VE MADE</p>
-          <h2>Selected projects</h2>
+          <p class="eyebrow">01 / THE WORK</p>
+          <h2>Selected projects<span>.</span></h2>
         </div>
-        <a class="all-projects" href="https://github.com/compleksityy?tab=repositories" target="_blank" rel="noopener noreferrer">
-          All projects <i data-lucide="arrow-up-right" aria-hidden="true"></i>
-        </a>
+        <a class="all-work" href="https://github.com/compleksityy?tab=repositories" target="_blank" rel="noreferrer">More on GitHub <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
       </div>
-
-      <div class="project-grid" id="project-grid" aria-live="polite" aria-busy="true">
-        <div class="project-skeleton"></div>
-        <div class="project-skeleton"></div>
-        <div class="project-skeleton"></div>
-        <div class="project-skeleton"></div>
+      <div class="project-list" id="project-list" aria-live="polite" aria-busy="true">
+        <div class="project-loading"></div>
+        <div class="project-loading"></div>
+        <div class="project-loading"></div>
       </div>
-      <p class="project-status" id="project-status" role="status" aria-live="polite">
-        <span class="online-dot"></span> Loading projects from GitHub
-      </p>
+      <p class="feed-note" id="feed-note">Fetching projects from GitHub…</p>
     </section>
 
     <section class="about-section" id="about">
-      <div class="about-card">
-        <div class="about-heading">
-          <p class="section-kicker">A LITTLE ABOUT ME</p>
-          <h2>Curious by nature.<br><span>Builder by choice.</span></h2>
-        </div>
+      <p class="eyebrow">02 / A BIT ABOUT ME</p>
+      <div class="about-layout">
+        <h2>Always making.<br><span>Always learning.</span></h2>
         <div class="about-copy">
-          <p>I like turning ideas into practical software. I work across desktop apps, websites, browser tools and smaller experiments, usually starting with a problem I want to solve.</p>
-          <p>Most of the work lives in public. Have a look around, or find me on GitHub.</p>
-          <div class="about-links">
-            <a href="https://github.com/compleksityy" target="_blank" rel="noopener noreferrer"><i data-lucide="github" aria-hidden="true"></i> GitHub</a>
-            <a href="https://discord.com/users/1322476737598193705" target="_blank" rel="noopener noreferrer"><i data-lucide="message-circle" aria-hidden="true"></i> Discord</a>
-          </div>
+          <p>I enjoy building useful things and figuring out how they work. Most of my time goes into software, desktop apps, websites and experiments.</p>
+          <p>I'm interested in the details: how something works, how it feels to use, and how to make it better.</p>
+          <a href="https://github.com/compleksityy" target="_blank" rel="noreferrer">See what I'm building <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer page-width">
+  <footer class="footer">
     <a class="wordmark" href="#top">compleksity<span>.</span></a>
-    <span>Made with curiosity.</span>
-    <span>© <span id="year">2026</span></span>
+    <span>Made on the internet.</span>
+    <a href="https://github.com/compleksityy" target="_blank" rel="noreferrer">GITHUB <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
   </footer>
 </body>
 </html>
